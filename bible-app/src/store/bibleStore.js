@@ -5,18 +5,18 @@ import { create } from 'zustand';
  * quando uma coluna pede por ela. A landing não carrega nenhuma.
  */
 const FILES = import.meta.glob(['../data/*.json', '!../data/books.json']);
+// Português: arquivos com nome próprio. Inglês e espanhol: mesmo nome do id (en_niv → en_niv.json).
 const PATH = {
   nvi: '../data/NVI.json',
+  nvt: '../data/NVT.json',
+  ntlh: '../data/NTLH.json',
   naa: '../data/NAA.json',
   ara: '../data/ARA.json',
   arc: '../data/ARC.json',
   aa: '../data/aa.json',
   acf: '../data/acf.json',
-  nvt: '../data/NVT.json',
-  ntlh: '../data/NTLH.json',
   kja: '../data/KJA.json',
 };
-// Inglês e espanhol: o arquivo tem o mesmo nome do id (en_niv → en_niv.json).
 const pathFor = (id) => PATH[id] || `../data/${id}.json`;
 
 export const useBibleStore = create((set, get) => ({

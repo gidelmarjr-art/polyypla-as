@@ -129,6 +129,9 @@
   .rd-col-body { padding-inline: 18px; }
 }
 
+.rd-credit { margin-top: 28px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.rd-credit a { color: inherit; text-underline-offset: 2px; }
+
 /* Posição de um versículo agrupado no anterior (ex.: NTLH "9–10") */
 .rd-verse.is-merged { height: 0; padding: 0; margin: 0; overflow: hidden; }
 

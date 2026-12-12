@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import VERSES from './verses.json';
-import { HERO_VERSIONS, VERSION_BY_ID } from '../lib/versions';
+import { HERO_SETS, LANGUAGES, VERSION_BY_ID } from '../lib/versions';
 import { Link } from '../lib/router';
 
 const norm = (w) =>
@@ -37,13 +37,15 @@ function diffWords(texts) {
   );
 }
 
-/** O "momento vivo" do hero: um versículo em seis traduções, com as diferenças em vermelho. */
+/** O "momento vivo" do hero: um versículo em várias traduções, com as diferenças em vermelho. */
 export default function VerseCompare() {
   const [idx, setIdx] = useState(4); // João 3:16
+  const [lang, setLang] = useState('pt');
   const verse = VERSES[idx];
+  const ids = HERO_SETS[lang];
   const marked = useMemo(
-    () => diffWords(Object.fromEntries(HERO_VERSIONS.map((id) => [id, verse.texts[id]]))),
-    [verse]
+    () => diffWords(Object.fromEntries(ids.map((id) => [id, verse.texts[id]]))),
+    [verse, ids]
   );
 
   return (
@@ -63,8 +65,23 @@ export default function VerseCompare() {
         ))}
       </div>
 
-      <ol className="vc-list" key={verse.ref} aria-live="polite">
-        {HERO_VERSIONS.map((id) => VERSION_BY_ID[id]).map((ver, i) => (
+      <div className="vc-langs" role="tablist" aria-label="Língua">
+        {LANGUAGES.map((l) => (
+          <button
+            key={l.id}
+            role="tab"
+            type="button"
+            aria-selected={l.id === lang}
+            className="vc-lang"
+            onClick={() => setLang(l.id)}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+
+      <ol className="vc-list" key={`${verse.ref}-${lang}`} aria-live="polite">
+        {ids.map((id) => VERSION_BY_ID[id]).map((ver, i) => (
           <li key={ver.id} className="vc-row" style={{ '--i': i }}>
             <span className="vc-sigla">{ver.sigla}</span>
             <p className="vc-text">

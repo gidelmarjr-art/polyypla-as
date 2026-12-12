@@ -1,4 +1,47 @@
-# Origem dos textos bíblicos
+# Fontes dos textos bíblicos
+
+## Traduções livres preparadas (guardadas em `Polypla/_versoes-livres/`)
+
+**Situação em 12/12/2026:** o site voltou a usar as 27 traduções originais (português, inglês e espanhol,
+descritas mais abaixo, em "Arquivo"), com link privado. A maioria delas tem direitos reservados.
+Antes de abrir o site ao público, troque pelas traduções livres abaixo (a configuração pronta está em
+`_versoes-livres/versions-livres.js`) ou obtenha autorização das editoras (ex.: API.Bible para ARA,
+NAA, NTLH e NVT; acordo direto com a Biblica para a NVI).
+
+| Arquivo | Tradução | Licença | Origem |
+|---|---|---|---|
+| `pt_nbv` | Biblica® Open Nova Bíblia Viva (2007) | CC BY-SA 4.0 | eBible.org `poronbv` |
+| `pt_bpm` | Bíblia Portuguesa Mundial | Domínio público | eBible.org `porbrbsl` |
+| `pt_blivre` | Bíblia Livre (2018) | CC BY 3.0 BR | eBible.org `porbr2018` |
+| `en_bbe` | Bible in Basic English | Domínio público | eBible.org `engBBE` |
+| `en_web` | World English Bible | Domínio público | eBible.org `engwebp` |
+| `en_bsb` | Berean Standard Bible | Domínio público | eBible.org `engbsb` |
+| `en_lsv` | Literal Standard Version | CC BY-SA 4.0 | eBible.org `englsv` |
+| `en_kjv` | King James Version (1769) | Domínio público | eBible.org `eng-kjv2006` |
+| `en_asv` | American Standard Version (1901) | Domínio público | eBible.org `eng-asv` |
+| `en_ylt` | Young's Literal Translation | Domínio público | eBible.org `engylt` |
+| `en_darby` | Darby Translation | Domínio público | eBible.org `engDBY` |
+| `es_pddpt` | Palabra de Dios para ti | CC BY 4.0 | eBible.org `spapddpt` |
+| `es_bes` | La Biblia en Español Sencillo | Domínio público | eBible.org `spabes` |
+| `es_vbl` | Versión Biblia Libre | CC BY-SA 4.0 | eBible.org `spavbl` |
+| `es_blm` | Santa Biblia libre para el mundo | Domínio público | eBible.org `spablm` |
+| `es_rvg` | Reina Valera Gómez | Distribuição gratuita autorizada, sem alterar o texto e sem fins lucrativos | eBible.org `sparvg` |
+| `es_rv1909` | Reina-Valera 1909 | Domínio público | github.com/maatheusgois/bible |
+
+- Arquivos baixados de `https://ebible.org/Scriptures/<id>_vpl.zip` (um versículo por linha) e convertidos
+  para o formato do projeto. Só foram removidos os sinais de parágrafo (¶) da KJV; o texto não foi alterado.
+- Livros deuterocanônicos ficam de fora. A Bíblia de Genebra (1599) e a RV1909 do eBible foram
+  descartadas por terem numeração de versículos muito diferente.
+- **Atribuição:** as licenças CC exigem crédito. Ele aparece no fim de cada capítulo no leitor
+  (`credit`/`license` em `src/lib/versions.js`) e no rodapé da landing.
+- Divergências restantes são de numeração normal entre traduções (1 Sm 20, 1 Rs 22, 2 Co 13, 3 Jo, Ap 12;
+  Rm 14 e 16 na WEB/BPM/BLM, que seguem outra divisão).
+
+---
+
+# Em uso no site: as 27 traduções (direitos reservados, exceto KJV, ASV e RV1909)
+
+## Origem dos textos bíblicos
 
 Formato de todos os arquivos: lista com os 66 livros `{ abbrev, name, chapters }`, em que
 `chapters` é uma lista de capítulos e cada capítulo é uma lista de versículos (texto).

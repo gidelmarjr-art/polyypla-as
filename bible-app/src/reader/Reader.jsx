@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './Reader.css';
 import BOOKS from '../data/books.json';
-import { LANGUAGES, MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
+import { DEFAULT_COLUMNS, LANGUAGES, MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
 import { useBibleStore } from '../store/bibleStore';
 import { ThemeButton, Wordmark } from '../components/Brand';
 import { BookPicker, ChapterPicker, VersionPicker } from '../components/Pickers';
 import { LandscapeButton, RotateHint, useLandscape } from './landscape';
 
 const PREFS_KEY = 'polypla-reader';
-const DEFAULT_COLUMNS = ['nvi', 'naa', 'ara', 'arc'];
 
 function readPrefs() {
   try {
@@ -119,6 +118,21 @@ function Column({ index, versionId, book, chapter, used, canRemove, onChange, on
               );
             })}
           </ol>
+        )}
+        {status === 'ready' && (
+          <p className="rd-credit">
+            {meta.sigla} · {meta.credit}
+            {meta.license && (
+              <>
+                {' '}
+                Licença{' '}
+                <a href={meta.license.url} target="_blank" rel="noopener noreferrer license">
+                  {meta.license.label}
+                </a>
+                .
+              </>
+            )}
+          </p>
         )}
       </div>
     </section>

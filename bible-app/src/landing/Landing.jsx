@@ -288,7 +288,7 @@ function History() {
               <HexaplaDrawing
                 now
                 cols={HERO_VERSIONS.map((id) => VERSION_BY_ID[id].sigla)}
-                label="Seis colunas do Polypla: NTLH, NVT, NVI, NAA, ARA e ARC"
+                label={`Seis colunas do Polypla: ${HERO_VERSIONS.map((id) => VERSION_BY_ID[id].sigla).join(', ')}`}
               />
             </M>
             <div className="lp-era-copy">
@@ -425,7 +425,7 @@ const FAQ = [
   ],
   [
     'A quem pertencem os textos bíblicos?',
-    'Os direitos de cada tradução pertencem às suas editoras. Para pedir a remoção de algum conteúdo, escreva para danielfealmeida@gmail.com.',
+    'Os direitos de cada tradução pertencem às suas editoras, e o crédito de cada uma aparece no fim de cada capítulo no leitor. Para pedir a remoção de algum conteúdo, escreva para danielfealmeida@gmail.com.',
   ],
 ];
 
