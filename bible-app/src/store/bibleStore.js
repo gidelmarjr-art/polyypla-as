@@ -16,6 +16,8 @@ const PATH = {
   ntlh: '../data/NTLH.json',
   kja: '../data/KJA.json',
 };
+// Inglês e espanhol: o arquivo tem o mesmo nome do id (en_niv → en_niv.json).
+const pathFor = (id) => PATH[id] || `../data/${id}.json`;
 
 export const useBibleStore = create((set, get) => ({
   data: {}, // { nvi: [...livros] }
@@ -26,7 +28,7 @@ export const useBibleStore = create((set, get) => ({
     if (status[id] === 'loading' || status[id] === 'ready') return;
     set((s) => ({ status: { ...s.status, [id]: 'loading' } }));
     try {
-      const mod = await FILES[PATH[id]]();
+      const mod = await FILES[pathFor(id)]();
       set((s) => ({
         data: { ...s.data, [id]: mod.default },
         status: { ...s.status, [id]: 'ready' },

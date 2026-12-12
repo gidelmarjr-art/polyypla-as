@@ -22,3 +22,52 @@ Baixados em 12/12/2026. Os direitos de cada tradução pertencem às suas editor
 
 Diferenças restantes de numeração (ex.: 1 Sm 20:42, Ap 12:18, Jo 7:53 ausente na NTLH) são
 normais entre traduções e também aparecem nas outras versões.
+
+## Inglês e espanhol (dezembro de 2026)
+
+Uma equivalente de cada versão em português, na mesma ordem (`src/lib/versions.js`).
+Os arquivos se chamam `en_<id>.json` e `es_<id>.json` e têm o mesmo formato dos demais.
+
+| Português | Inglês | Espanhol |
+|---|---|---|
+| NVI | NIV (`en_niv`) | NVI (`es_nvi`) |
+| NVT | NLT (`en_nlt`) | NTV (`es_ntv`) |
+| NTLH | GNT, edição US 2001 (`en_gntd`) | PDT (`es_pdt`) |
+| NAA | ESV (`en_esv`) | LBLA (`es_lbla`) |
+| ARA | NASB 1995 (`en_nasb`) | Reina-Valera 1960 (`es_rv1960`) |
+| ARC | ASV 1901 (`en_asv`) | Reina-Valera 1909 (`es_rv1909`) |
+| AA | RSV 1952 (`en_rsv`) | La Biblia Textual 3ª ed. (`es_btx3`) |
+| ACF | KJV 1769 (`en_kjv`) | Reina Valera Gómez 2004 (`es_rv2004`) |
+| KJA | NKJV (`en_nkjv`) | Nueva Traducción BibliaTodo (`es_ntbt`) |
+
+### Origem
+
+- bolls.life (`https://bolls.life/static/translations/<SIGLA>.zip`): NLT, GNTD, ESV, NASB, ASV, RSV,
+  KJV, NKJV, NTV, PDT, LBLA, RV1960, BTX3, RV2004, NTBT.
+- NIV: github.com/aruljohn/Bible-niv (um arquivo por livro). No bolls.life a NIV e a NVI em espanhol
+  foram substituídas por um aviso de que a Biblica proibiu a publicação.
+- NVI em espanhol: github.com/DavidGarrido/bibliaNBVOffline (`bible-nvi.json`).
+- Reina-Valera 1909: github.com/maatheusgois/bible (`versions/es/rvr.json`).
+
+### Limpeza feita na conversão
+
+- Removidos números Strong (`<S>`), notas (`<sup>`), quebras e demais tags HTML.
+- Títulos de seção embutidos no texto removidos: PDT (`<p align=center>`), NLT e ESV (`<b>`).
+- Aspas que embrulhavam versículos inteiros (PDT, NASB, RSV) e a marca `'` no início dos versículos
+  da NASB removidas. Crases usadas como apóstrofo na NIV viraram `’`.
+- KJV: retirados os acréscimos gregos de Ester 10:4-13 e os livros apócrifos.
+- Versículos juntados (NLT, GNT, NTV, PDT) seguem a regra da NTLH: o texto fica no primeiro com o
+  prefixo `[a-b]` e os seguintes ficam vazios. Na GNT isso vale também para o fim do capítulo
+  (ex.: 2 Sm 23:24-39).
+- Versículos omitidos por crítica textual (ex.: Mt 17:21 na ESV, NIV e RSV) ficam vazios, sem prefixo.
+- A La Biblia Textual não traz Marcos 16:9-20.
+
+Todas têm 66 livros e 1.189 capítulos. As divergências restantes são de numeração
+(1 Sm 20, 1 Rs 22, 2 Co 13, 3 Jo, Ap 12), como nas versões em português.
+
+### Direitos
+
+Domínio público: KJV, ASV e Reina-Valera 1909 (a Reina Valera Gómez provavelmente também é de uso livre).
+As demais pertencem às editoras (Biblica, Tyndale, Crossway, Lockman, Thomas Nelson, American Bible
+Society, National Council of Churches, Sociedades Bíblicas Unidas, Centro Mundial de Traducción
+de la Biblia, entre outras).

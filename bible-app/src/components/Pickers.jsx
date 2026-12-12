@@ -335,20 +335,39 @@ export function ChapterPicker({ count, value, onChange, bookName }) {
 }
 
 /* ---------------- Versões ---------------- */
-export function VersionPicker({ versions, value, used, onChange, columnIndex }) {
+export function VersionPicker({ versions, languages = [], value, used, onChange, columnIndex }) {
   const { open, setOpen, anchorRef, close } = useDisclosure();
   const listRef = useRef(null);
   const current = versions.find((v) => v.id === value);
+  const [lang, setLang] = useState(current.lang);
+  useEffect(() => {
+    if (open) setLang(current.lang);
+  }, [open, current.lang]);
+
+  const list = languages.length ? versions.filter((v) => v.lang === lang) : versions;
   const isUsed = (v) => v.id !== value && used.includes(v.id);
+  const langOf = (id) => languages.find((l) => l.id === id);
 
   const pick = (k) => {
-    const v = versions[k];
+    const v = list[k];
     if (!v || isUsed(v)) return;
     onChange(v.id);
     close(true);
   };
-  const [active, setActive, onKeyDown] = useListNav(versions.length, versions.indexOf(current), pick);
+  const [active, setActive, onKeyDown] = useListNav(list.length, Math.max(0, list.indexOf(current)), pick);
   useScrollActive(listRef, active);
+
+  // Setas ←/→ trocam de língua sem sair da lista.
+  const onListKey = (e) => {
+    if (languages.length && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      const i = languages.findIndex((l) => l.id === lang);
+      const n = languages[(i + (e.key === 'ArrowRight' ? 1 : languages.length - 1)) % languages.length];
+      setLang(n.id);
+      return;
+    }
+    onKeyDown(e);
+  };
 
   return (
     <>
@@ -362,10 +381,27 @@ export function VersionPicker({ versions, value, used, onChange, columnIndex }) 
         onClick={() => setOpen((o) => !o)}
       >
         <span className="pk-version-sigla">{current.sigla}</span>
+        {current.lang !== 'pt' && <span className="pk-lang">{langOf(current.lang)?.short}</span>}
         <span className="pk-version-name">{current.name}</span>
         {CARET}
       </button>
-      <Popover open={open} anchorRef={anchorRef} onClose={close} width={360} label="Escolher tradução">
+      <Popover open={open} anchorRef={anchorRef} onClose={close} width={380} label="Escolher tradução">
+        {languages.length > 0 && (
+          <div className="pk-tabs" role="tablist" aria-label="Língua" style={{ gridTemplateColumns: `repeat(${languages.length}, 1fr)` }}>
+            {languages.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                role="tab"
+                aria-selected={lang === l.id}
+                className="pk-tab"
+                onClick={() => setLang(l.id)}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+        )}
         <ul
           ref={listRef}
           data-autofocus
@@ -374,9 +410,9 @@ export function VersionPicker({ versions, value, used, onChange, columnIndex }) 
           tabIndex={0}
           aria-label="Traduções"
           aria-activedescendant={`pk-ver-${columnIndex}-${active}`}
-          onKeyDown={onKeyDown}
+          onKeyDown={onListKey}
         >
-          {versions.map((v, k) => (
+          {list.map((v, k) => (
             <li
               key={v.id}
               id={`pk-ver-${columnIndex}-${k}`}

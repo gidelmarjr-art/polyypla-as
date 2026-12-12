@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './Reader.css';
 import BOOKS from '../data/books.json';
-import { MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
+import { LANGUAGES, MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
 import { useBibleStore } from '../store/bibleStore';
 import { ThemeButton, Wordmark } from '../components/Brand';
 import { BookPicker, ChapterPicker, VersionPicker } from '../components/Pickers';
@@ -58,6 +58,7 @@ function Column({ index, versionId, book, chapter, used, canRemove, onChange, on
       <header className="rd-col-head">
         <VersionPicker
           versions={VERSIONS}
+          languages={LANGUAGES}
           value={versionId}
           used={used}
           columnIndex={index}
@@ -246,7 +247,9 @@ export default function Reader({ theme, onToggleTheme }) {
   const removeColumn = (i) => setColumns((cols) => cols.filter((_, k) => k !== i));
   const addColumn = () =>
     setColumns((cols) => {
-      const next = VERSIONS.find((v) => !cols.includes(v.id));
+      // Nova coluna: a próxima livre na língua da última coluna.
+      const lang = VERSION_BY_ID[cols[cols.length - 1]]?.lang;
+      const next = VERSIONS.find((v) => v.lang === lang && !cols.includes(v.id)) || VERSIONS.find((v) => !cols.includes(v.id));
       return next && cols.length < MAX_COLUMNS ? [...cols, next.id] : cols;
     });
 
@@ -305,7 +308,10 @@ export default function Reader({ theme, onToggleTheme }) {
             {bookData.name} {chapter + 1}
           </h1>
           <p>
-            {columns.map((c) => VERSION_BY_ID[c].sigla).join(' · ')}
+            {columns
+              .map((c) => VERSION_BY_ID[c])
+              .map((v) => (v.lang === 'pt' ? v.sigla : `${v.sigla} (${v.lang.toUpperCase()})`))
+              .join(' · ')}
             {sync ? ' · rolagem sincronizada' : ''}
           </p>
         </div>

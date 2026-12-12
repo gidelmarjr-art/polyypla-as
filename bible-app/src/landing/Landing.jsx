@@ -3,6 +3,10 @@ import './Landing.css';
 import BOOKS from '../data/books.json';
 import VERSES from './verses.json';
 import { HERO_VERSIONS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
+
+const PT_VERSIONS = VERSIONS.filter((v) => v.lang === 'pt');
+const EN_VERSIONS = VERSIONS.filter((v) => v.lang === 'en');
+const ES_VERSIONS = VERSIONS.filter((v) => v.lang === 'es');
 import { Link } from '../lib/router';
 import { Scope, M, TextReveal, NavPill, Marquee, Tilt, useScrollSpring } from '../motion/motion';
 import VerseCompare from './VerseCompare';
@@ -73,7 +77,7 @@ function Hero() {
           </p>
           <TextReveal as="h1" text="A Bíblia em seis colunas" className="lp-hero-title" />
           <p className="lp-hero-lead load-up" style={{ '--d': '.45s' }}>
-            Polypla abre até seis de nove traduções em português lado a lado, no mesmo capítulo. Role uma
+            Polypla abre até seis de 27 traduções, em português, inglês e espanhol, lado a lado no mesmo capítulo. Role uma
             coluna e todas acompanham.
           </p>
           <div className="lp-hero-actions load-up" style={{ '--d': '.6s' }}>
@@ -87,7 +91,7 @@ function Hero() {
           <p className="lp-hero-facts load-up" style={{ '--d': '.7s' }}>
             <span><strong>66</strong> livros</span>
             <span><strong>1.189</strong> capítulos</span>
-            <span><strong>9</strong> traduções</span>
+            <span><strong>27</strong> traduções</span>
           </p>
         </div>
 
@@ -120,7 +124,7 @@ function BooksBand() {
 
 const FEATURES = [
   ['Rolagem sincronizada', 'Role qualquer coluna e as outras param no mesmo versículo.'],
-  ['Você escolhe as versões', 'Escolha entre nove traduções e mostre de duas a seis por vez.'],
+  ['Você escolhe as versões', 'Escolha entre 27 traduções em três línguas e mostre de duas a seis por vez.'],
   ['Navegação de capítulo', 'Livro, capítulo e as setas de anterior e próximo sempre à mão.'],
   ['Claro ou escuro', 'Papel claro de dia, tinta escura à noite. A escolha fica salva.'],
   ['Feito para o celular', 'No telefone, as colunas deslizam para o lado, uma por vez.'],
@@ -295,7 +299,7 @@ function History() {
                 Polypla
               </M>
               <M as="p" d={0.2} className="lp-era-text">
-                Nove traduções em português, até seis na mesma tela, de graça, no computador ou no celular.
+                27 traduções em três línguas, até seis na mesma tela, de graça, no computador ou no celular.
               </M>
               <M d={0.3}>
                 <Link to="/biblia" className="btn btn-accent">
@@ -317,11 +321,12 @@ function Versions() {
       <div className="lp-wrap lp-versions-grid">
         <div className="lp-versions-aside">
           <M as="h2" id="versions-title" d={0.1} className="lp-h2">
-            Nove traduções, uma tela
+            Nove traduções, três línguas
           </M>
           <M as="p" d={0.2} className="lp-lead">
             Da Almeida clássica e da King James ao português de hoje. Ao lado de cada uma, Salmos
-            23:1 como ela o traduz.
+            23:1 como ela o traduz e as equivalentes em inglês e espanhol, para comparar também
+            entre línguas.
           </M>
           <M d={0.1} className="lp-versions-photo">
             <img
@@ -335,13 +340,21 @@ function Versions() {
           </M>
         </div>
         <ul className="lp-versions-list">
-          {VERSIONS.map((v, i) => (
+          {PT_VERSIONS.map((v, i) => (
             <M as="li" key={v.id} d={0.1 + i * 0.1} className="lp-version">
               <span className="lp-version-sigla">{v.sigla}</span>
               <div>
                 <h3>{v.name}</h3>
                 <p className="lp-version-note">{v.note}</p>
                 <blockquote className="lp-version-verse">{sl.texts[v.id]}</blockquote>
+                <p className="lp-version-langs">
+                  <span>
+                    Inglês <strong>{EN_VERSIONS[i].sigla}</strong>
+                  </span>
+                  <span>
+                    Espanhol <strong>{ES_VERSIONS[i].sigla}</strong>
+                  </span>
+                </p>
               </div>
             </M>
           ))}
@@ -354,7 +367,7 @@ function Versions() {
 function HowItWorks() {
   const steps = [
     ['Escolha o livro e o capítulo', 'Os 66 livros numa lista só, de Gênesis a Apocalipse.'],
-    ['Monte as colunas', 'Mostre de duas a seis das nove traduções e troque qualquer uma no topo da coluna.'],
+    ['Monte as colunas', 'Mostre de duas a seis das 27 traduções e troque qualquer uma no topo da coluna.'],
     ['Leia em paralelo', 'Role uma coluna e as outras seguem no mesmo versículo.'],
   ];
   return (
@@ -400,11 +413,11 @@ const FAQ = [
   ],
   [
     'Quais traduções estão disponíveis?',
-    'NVI, NVT, NTLH, NAA, ARA, ARC, AA (Almeida Revisada), ACF e KJA (King James Atualizada). Todas cobrem os 66 livros.',
+    'Em português: NVI, NVT, NTLH, NAA, ARA, ARC, AA (Almeida Revisada), ACF e KJA (King James Atualizada). Em inglês: NIV, NLT, GNT, ESV, NASB, ASV, RSV, KJV e NKJV. Em espanhol: NVI, NTV, PDT, LBLA, Reina-Valera 1960 e 1909, La Biblia Textual, Reina Valera Gómez e NTBT. Todas cobrem os 66 livros.',
   ],
   [
     'Posso escolher quais versões aparecem?',
-    'Sim. No leitor você define quantas colunas quer ver, de duas a seis, e escolhe a tradução de cada uma entre as nove pelo seletor no topo da coluna.',
+    'Sim. No leitor você define quantas colunas quer ver, de duas a seis, e escolhe a tradução de cada uma pelo seletor no topo da coluna, que separa as versões por língua.',
   ],
   [
     'Como funciona a rolagem sincronizada?',

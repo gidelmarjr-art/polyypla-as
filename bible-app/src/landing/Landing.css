@@ -255,6 +255,8 @@ mark.vc-diff { background: none; color: var(--accent); font-weight: 600; }
 .lp-version h3 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.15; }
 .lp-version-note { margin-top: 6px; color: var(--ink-soft); font-size: 16px; }
 .lp-version-verse { margin: 16px 0 0; font: italic 400 1.1rem/1.5 var(--font-display); }
+.lp-version-langs { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-soft); }
+.lp-version-langs strong { margin-left: 4px; color: var(--accent); font-weight: 600; }
 
 @media (max-width: 960px) {
   .lp-versions-grid { grid-template-columns: minmax(0, 1fr); }
