@@ -131,3 +131,85 @@
 
 /* Posição de um versículo agrupado no anterior (ex.: NTLH "9–10") */
 .rd-verse.is-merged { height: 0; padding: 0; margin: 0; overflow: hidden; }
+
+/* ---------- Leitura deitada (celular na horizontal ou "Ler deitado") ---------- */
+.rd-land-btn { display: grid; }
+.rd-land-btn.is-on { background: var(--accent); color: var(--accent-ink); }
+.rd-land-label { display: none; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .rd-bar-in {
+    flex-wrap: nowrap; gap: 8px; padding-block: 6px;
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+  .rd-bar .wordmark { font-size: 0; gap: 0; }
+  .rd-nav { order: 0; width: auto; flex: 1; min-width: 0; gap: 6px; }
+  .rd-nav .pk-trigger-book { flex: 1; min-width: 0; max-width: 220px; }
+  .rd-tools { gap: 6px; }
+  .rd-bar .pk-trigger, .rd-count { height: 36px; }
+  .rd-bar .icon-btn { width: 36px; height: 36px; }
+  .rd-count > span { min-width: 22px; }
+  .rd-count button { width: 30px; height: 30px; }
+  .rd-switch { font-size: 0; gap: 0; }
+
+  /* O livro e o capítulo já estão na barra: o título fica só para leitores de tela. */
+  .rd-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+  .rd-pager { display: none; }
+
+  .rd-main { padding: 0 max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .rd-columns {
+    --vis: min(var(--cols), 3);
+    gap: 10px;
+    grid-auto-columns: calc((100% - (var(--vis) - 1) * 10px) / var(--vis));
+    height: calc(100dvh - 54px);
+    min-height: 0;
+    margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0;
+  }
+  .rd-col { border-radius: 16px; }
+  .rd-col-head { padding: 6px 6px 2px; }
+  .pk-version-trigger { padding: 6px 8px; }
+  .rd-col-remove { width: 30px; height: 30px; }
+  .rd-col-body { padding: 2px 14px 40vh; }
+  .rd-verse { font-size: 0.98rem; line-height: 1.55; padding-block: 4px; }
+}
+/* Celular estreito deitado (ex.: iPhone SE): duas colunas por vez. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
+  .rd-columns { --vis: min(var(--cols), 2); }
+}
+
+/* ---------- Aviso para girar o celular ---------- */
+.rd-rotate {
+  position: fixed; z-index: 40; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 14px; border-radius: 20px;
+  background: var(--surface-2); color: var(--ink);
+  box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.5);
+  animation: rd-rotate-in 0.45s var(--ease-out) backwards 0.6s;
+}
+.rd-rotate.is-asked { animation-delay: 0s; }
+@keyframes rd-rotate-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+.rd-rotate p { font-size: 14px; line-height: 1.35; flex: 1; min-width: 0; }
+.rd-rotate .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; flex-shrink: 0; }
+.rd-rotate-close {
+  flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer;
+}
+.rd-rotate-close svg { width: 16px; height: 16px; }
+
+/* O celularzinho que deita e levanta. */
+.rd-rotate-phone { flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; }
+.rd-rotate-phone i {
+  width: 13px; height: 22px; border-radius: 3px; border: 2px solid var(--accent);
+  animation: rd-turn 2.8s var(--ease-out) infinite;
+}
+@keyframes rd-turn {
+  0%, 25% { transform: rotate(0deg); }
+  45%, 75% { transform: rotate(-90deg); }
+  95%, 100% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-rotate { animation: none; }
+  .rd-rotate-phone i { animation: none; transform: rotate(-90deg); }
+}

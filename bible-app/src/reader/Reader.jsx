@@ -5,6 +5,7 @@ import { MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
 import { useBibleStore } from '../store/bibleStore';
 import { ThemeButton, Wordmark } from '../components/Brand';
 import { BookPicker, ChapterPicker, VersionPicker } from '../components/Pickers';
+import { LandscapeButton, RotateHint, useLandscape } from './landscape';
 
 const PREFS_KEY = 'polypla-reader';
 const DEFAULT_COLUMNS = ['nvi', 'naa', 'ara', 'arc'];
@@ -138,6 +139,9 @@ export default function Reader({ theme, onToggleTheme }) {
 
   const bodies = useRef([]);
   const active = useRef(0);
+  const anchor = useRef({ idx: 0, frac: 0 }); // versículo no topo da coluna ativa
+  const columnsRef = useRef(null);
+  const land = useLandscape();
 
   // Guarda preferências e mantém a URL apontando para o capítulo atual.
   useEffect(() => {
@@ -153,6 +157,7 @@ export default function Reader({ theme, onToggleTheme }) {
     window.history.replaceState({}, '', url);
     document.title = `${BOOKS[book].name} ${chapter + 1} · Polypla`;
     bodies.current.forEach((b) => b && (b.scrollTop = 0));
+    anchor.current = { idx: 0, frac: 0 };
     setHighlight(null);
   }, [book, chapter]);
 
@@ -177,7 +182,7 @@ export default function Reader({ theme, onToggleTheme }) {
 
   /* Sincronia por versículo: a coluna ativa manda; as outras param no mesmo versículo. */
   const handleScroll = (i) => () => {
-    if (!sync || active.current !== i) return;
+    if (active.current !== i) return;
     const src = bodies.current[i];
     if (!src) return;
     const verses = src.querySelectorAll('[data-v]');
@@ -192,6 +197,8 @@ export default function Reader({ theme, onToggleTheme }) {
     }
     const v = verses[idx];
     const frac = Math.min(1, Math.max(0, (top - v.offsetTop) / (v.offsetHeight || 1)));
+    anchor.current = { idx, frac };
+    if (!sync) return;
     const atEnd = top + src.clientHeight >= src.scrollHeight - 2;
 
     bodies.current.forEach((el, j) => {
@@ -204,6 +211,36 @@ export default function Reader({ theme, onToggleTheme }) {
       if (t) el.scrollTop = t.offsetTop + frac * t.offsetHeight;
     });
   };
+
+  /* Ao girar o celular (mudou a largura), as linhas quebram diferente: volta todas
+     as colunas ao versículo que estava no topo e mantém a coluna ativa à vista. */
+  useEffect(() => {
+    let lastW = window.innerWidth;
+    let raf = 0;
+    const restore = () => {
+      const { idx, frac } = anchor.current;
+      bodies.current.forEach((el, j) => {
+        if (!el || (!sync && j !== active.current)) return;
+        const t = el.querySelector(`[data-v="${idx}"]`);
+        if (t) el.scrollTop = t.offsetTop + frac * t.offsetHeight;
+      });
+      const col = bodies.current[active.current]?.closest('.rd-col');
+      const strip = columnsRef.current;
+      if (col && strip) strip.scrollLeft = col.offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).scrollPaddingInlineStart || 0);
+    };
+    const onResize = () => {
+      if (window.innerWidth === lastW) return; // barra do navegador sumindo não conta
+      lastW = window.innerWidth;
+      cancelAnimationFrame(raf);
+      // dois quadros: espera o novo layout assentar
+      raf = requestAnimationFrame(() => (raf = requestAnimationFrame(restore)));
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(raf);
+    };
+  }, [sync]);
 
   const changeColumn = (i, id) => setColumns((cols) => cols.map((c, k) => (k === i ? id : c)));
   const removeColumn = (i) => setColumns((cols) => cols.filter((_, k) => k !== i));
@@ -218,7 +255,7 @@ export default function Reader({ theme, onToggleTheme }) {
   const isLast = book === BOOKS.length - 1 && chapter === bookData.chapters - 1;
 
   return (
-    <div className="rd" style={{ '--cols': columns.length }}>
+    <div className={`rd ${land.fullscreen ? 'is-full' : ''}`} style={{ '--cols': columns.length }}>
       <header className="rd-bar">
         <div className="rd-bar-in">
           <Wordmark />
@@ -256,6 +293,7 @@ export default function Reader({ theme, onToggleTheme }) {
               <span className="rd-switch-track" aria-hidden="true" />
               Sincronizar
             </label>
+            <LandscapeButton land={land} />
             <ThemeButton theme={theme} onToggle={onToggleTheme} />
           </div>
         </div>
@@ -272,7 +310,7 @@ export default function Reader({ theme, onToggleTheme }) {
           </p>
         </div>
 
-        <div className="rd-columns">
+        <div className="rd-columns" ref={columnsRef}>
           {columns.map((id, i) => (
             <Column
               key={`${i}-${id}`}
@@ -302,6 +340,7 @@ export default function Reader({ theme, onToggleTheme }) {
           </button>
         </nav>
       </main>
+      <RotateHint land={land} />
     </div>
   );
 }
