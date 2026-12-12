@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Motor de animação — estados e keyframes
+   O estado escondido só existe com html.motion-ok (JS ligado e sem
+   "reduzir movimento"). Sem isso, tudo aparece parado e legível.
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --ease-fade: cubic-bezier(0.25, 0.1, 0.35, 1);
+}
+
+/* ---- Entrada ao rolar (fade-up) + cascata ---- */
+.motion-ok .m {
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease-out) var(--d, 0s),
+    transform 0.5s var(--ease-out) var(--d, 0s);
+}
+.motion-ok .m-up { transform: translateY(var(--y, 20px)); }
+.motion-ok .m-left { transform: translateX(-50px); }
+.motion-ok .m-right { transform: translateX(50px); }
+.motion-ok .m-scale { transform: scale(0.94); }
+.motion-ok .m-fade { transition: opacity 0.3s var(--ease-fade) var(--d, 0s); }
+.motion-ok .m-spring-left,
+.motion-ok .m-spring-right {
+  transition:
+    opacity 0.35s var(--ease-out) var(--d, 0s),
+    transform var(--spring-dur, 0.62s) var(--spring, var(--ease-out)) var(--d, 0s);
+}
+.motion-ok .m-spring-left { transform: translateX(-80px); }
+.motion-ok .m-spring-right { transform: translateX(80px); }
+
+.motion-ok .is-in .m,
+.motion-ok .m.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Título letra a letra ---- */
+.text-reveal .tr-word { display: inline-block; white-space: nowrap; }
+.text-reveal .tr-letter { display: inline-block; }
+@keyframes blurin {
+  from { opacity: 0; filter: blur(8px); }
+}
+.motion-ok .text-reveal .tr-letter {
+  animation: blurin 0.5s var(--ease-out) var(--d) backwards;
+}
+
+/* ---- Entrada no carregamento (hero) ---- */
+@keyframes load-up {
+  from { opacity: 0; transform: translateY(var(--y, 15px)); }
+}
+.motion-ok .load-up {
+  animation: load-up var(--dur, 0.6s) var(--ease-out) var(--d, 0s) backwards;
+}
+
+/* ---- Faixa infinita ---- */
+.mq {
+  display: flex;
+  gap: var(--mq-gap);
+  overflow: hidden;
+  width: 100%;
+  /* máscara das bordas da faixa, do manual de movimento — taste-skill-ignore */
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); /* taste-skill-ignore */
+}
+.mq-track {
+  display: flex;
+  gap: var(--mq-gap);
+  flex-shrink: 0;
+  animation: marquee var(--mq-dur) linear infinite;
+}
+.mq-rev .mq-track { animation-direction: reverse; }
+.mq:hover .mq-track { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--mq-gap))); }
+}
+
+/* ---- Pílula do menu ---- */
+.nav-pill { position: relative; display: flex; gap: 2px; }
+.nav-pill a { position: relative; z-index: 1; }
+.nav-pill-hl {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--surface-2);
+  pointer-events: none;
+}
+
+/* ---- Painel 3D ---- */
+.tilt-wrap { perspective: 1000px; }
+.tilt { transition: transform 0.2s linear; transform-style: preserve-3d; will-change: transform; }
+
+/* ---- Loops ambientes ---- */
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes ring {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.15); opacity: 0; }
+}
+@keyframes dash {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: -200; }
+}
+.loop-pulse { animation: pulse 2.5s ease-in-out infinite; }
+.loop-ring { animation: ring 3s ease-in-out infinite; }
+.loop-dash { stroke-dasharray: 40 160; animation: dash 4s linear var(--atraso, 0s) infinite backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

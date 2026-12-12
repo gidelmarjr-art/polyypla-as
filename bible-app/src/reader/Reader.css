@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Leitor bíblico — colunas paralelas
+   ========================================================================== */
+.rd { min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* ---------- Barra ---------- */
+.rd-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+.rd-bar-in {
+  max-width: 1800px; margin-inline: auto; padding: 14px var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
+}
+.rd-nav, .rd-tools { display: flex; align-items: center; gap: 8px; }
+.icon-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+.rd-count {
+  display: inline-flex; align-items: center; gap: 4px; height: 42px; padding: 0 4px;
+  border-radius: var(--radius-pill); background: var(--surface-2); font-size: 15px; font-weight: 500;
+}
+.rd-count > span { min-width: 84px; text-align: center; }
+.rd-count button {
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: transparent; font-size: 20px; line-height: 1; cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+.rd-count button:hover:not(:disabled) { background: var(--line); }
+.rd-count button:active:not(:disabled) { transform: scale(0.92); }
+.rd-count button:disabled { opacity: 0.35; cursor: default; }
+
+.rd-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; cursor: pointer; padding-inline: 6px; }
+.rd-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rd-switch-track {
+  position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--surface-2);
+  transition: background-color 0.2s;
+}
+.rd-switch-track::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--ink-soft); transition: transform 0.25s var(--ease-out), background-color 0.2s;
+}
+.rd-switch input:checked + .rd-switch-track { background: var(--accent); }
+.rd-switch input:checked + .rd-switch-track::after { transform: translateX(16px); background: var(--accent-ink); }
+.rd-switch input:focus-visible + .rd-switch-track { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Título do capítulo ---------- */
+.rd-main { flex: 1; width: 100%; max-width: 1800px; margin-inline: auto; padding: 8px var(--gutter) 32px; display: flex; flex-direction: column; }
+.rd-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.rd-title h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); letter-spacing: -0.035em; }
+.motion-ok .rd-title h1 { animation: load-up 0.5s var(--ease-out) backwards; --y: 10px; }
+.rd-title p { color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- Colunas ---------- */
+.rd-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 1fr);
+  gap: 14px;
+  height: calc(100dvh - 210px);
+  min-height: 420px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding-bottom: 6px;
+}
+.rd-col {
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--surface); border-radius: var(--radius-lg); overflow: hidden;
+}
+.motion-ok .rd-col { animation: load-up 0.5s var(--ease-out) backwards; --y: 20px; }
+.motion-ok .rd-col:nth-child(2) { animation-delay: 0.1s; }
+.motion-ok .rd-col:nth-child(3) { animation-delay: 0.2s; }
+.motion-ok .rd-col:nth-child(4) { animation-delay: 0.3s; }
+.motion-ok .rd-col:nth-child(5) { animation-delay: 0.4s; }
+.motion-ok .rd-col:nth-child(6) { animation-delay: 0.5s; }
+
+.rd-col-head { display: flex; align-items: center; gap: 6px; padding: 10px 10px 6px 10px; }
+.rd-col-remove {
+  flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.rd-col-remove:hover { background: var(--surface-2); color: var(--ink); }
+.rd-col-remove svg { width: 16px; height: 16px; }
+
+.rd-col-body {
+  position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px 22px 40vh;
+  scrollbar-width: thin; scrollbar-color: var(--surface-2) transparent;
+}
+.rd-col-body:focus-visible { outline-offset: -2px; border-radius: var(--radius-lg); }
+
+.rd-verses { list-style: none; margin: 0; padding: 0; }
+.rd-verse {
+  position: relative; padding: 6px 8px; margin-inline: -8px; border-radius: 10px;
+  font: 400 clamp(1.02rem, 1.1vw, 1.12rem)/1.65 var(--font-display);
+  transition: background-color 0.2s;
+}
+.rd-verse.is-hl { background: var(--surface-2); }
+.rd-num {
+  font: 600 0.7em var(--font-body); color: var(--accent);
+  vertical-align: super; margin-right: 6px;
+}
+
+.rd-skeleton { display: grid; gap: 14px; padding-top: 10px; }
+.rd-skeleton i { display: block; height: 14px; border-radius: 7px; background: var(--surface-2); animation: rd-shimmer 1.4s ease-in-out infinite; }
+@keyframes rd-shimmer { 50% { opacity: 0.45; } }
+.rd-col-msg { padding-top: 12px; color: var(--ink-soft); }
+.rd-col-msg button { border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; }
+
+.rd-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.rd-pager .btn:disabled { opacity: 0.35; cursor: default; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1100px) {
+  .rd-count-label { display: none; }
+  .rd-count > span { min-width: 28px; }
+}
+@media (max-width: 760px) {
+  .rd-bar-in { padding-block: 10px; gap: 10px; }
+  .rd-nav { order: 3; width: 100%; }
+  .rd-nav .pk-trigger-book { flex: 1; min-width: 0; }
+  .rd-switch { font-size: 0; gap: 0; }
+  .rd-columns {
+    grid-auto-columns: 86%;
+    height: calc(100dvh - 230px);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .rd-col-body { padding-inline: 18px; }
+}
+
+/* Posição de um versículo agrupado no anterior (ex.: NTLH "9–10") */
+.rd-verse.is-merged { height: 0; padding: 0; margin: 0; overflow: hidden; }
