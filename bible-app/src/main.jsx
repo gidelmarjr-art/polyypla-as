@@ -1,7 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
-import './main.css';
+import './styles/base.css';
+import './motion/motion.css';
+import { installMotion } from './motion/motion';
+import { getInitialTheme } from './lib/theme';
+
+document.documentElement.dataset.theme = getInitialTheme();
+installMotion();
 
 const rootElement = document.getElementById('root');
 

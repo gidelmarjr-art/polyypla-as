@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/biblia", "destination": "/index.html" }]
+}

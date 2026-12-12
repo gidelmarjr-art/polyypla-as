@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Seletores arredondados (livro, capítulo, tradução)
+   ========================================================================== */
+:root { --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* ---- Gatilhos ---- */
+.pk-trigger {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 42px; padding: 0 14px 0 18px;
+  border: 1.5px solid transparent; border-radius: var(--radius-pill);
+  background: var(--surface-2); color: var(--ink);
+  font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+.pk-trigger:hover { border-color: var(--line); }
+.pk-trigger[aria-expanded='true'] { border-color: var(--accent); background: var(--surface); }
+.pk-trigger:active { transform: scale(0.98); }
+.pk-trigger-book { min-width: 180px; justify-content: space-between; }
+.pk-caret { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-soft); transition: transform 0.25s var(--ease-out, ease); }
+[aria-expanded='true'] > .pk-caret { transform: rotate(180deg); color: var(--accent); }
+
+.pk-version-trigger {
+  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px;
+  padding: 9px 12px; border: 1.5px solid transparent; border-radius: var(--radius-md);
+  background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.pk-version-trigger:hover { background: var(--surface-2); }
+.pk-version-trigger[aria-expanded='true'] { border-color: var(--accent); background: var(--surface-2); }
+.pk-version-trigger .pk-caret { align-self: center; margin-left: auto; }
+.pk-version-sigla { font: 600 1.2rem/1 var(--font-display); color: var(--accent); letter-spacing: -0.01em; flex-shrink: 0; }
+.pk-version-name { min-width: 0; font-size: 13px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Painel ---- */
+.pk-panel {
+  position: fixed; z-index: 100;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px; overflow: hidden;
+  background: var(--surface); color: var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line);
+  transform-origin: top center;
+  animation: pk-in 0.18s var(--ease-out, ease-out);
+}
+.pk-panel.is-up { transform-origin: bottom center; }
+@keyframes pk-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+.pk-panel.is-up { animation-name: pk-in-up; }
+@keyframes pk-in-up { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+
+/* ---- Busca ---- */
+.pk-search {
+  position: relative; display: flex; align-items: center; flex-shrink: 0;
+}
+.pk-search svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--ink-soft); pointer-events: none; }
+.pk-search input {
+  width: 100%; height: 44px; padding: 0 14px 0 42px;
+  border: 1.5px solid transparent; border-radius: var(--radius-pill);
+  background: var(--surface-2); color: var(--ink); font-size: 15px; outline: none;
+  transition: border-color 0.2s;
+}
+.pk-search input:focus { border-color: var(--accent); }
+.pk-search input::placeholder { color: var(--ink-soft); }
+.pk-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+
+/* ---- Abas AT / NT ---- */
+.pk-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex-shrink: 0;
+  padding: 4px; border-radius: var(--radius-pill); background: var(--surface-2);
+}
+.pk-tab {
+  height: 36px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--ink-soft);
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.pk-tab:hover { color: var(--ink); }
+.pk-tab[aria-selected='true'] { background: var(--ink); color: var(--bg); }
+
+/* ---- Lista ---- */
+.pk-list {
+  list-style: none; margin: 0; padding: 2px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--surface-2) transparent; outline: none;
+}
+.pk-list:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 14px; }
+.pk-option {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  font-size: 15px; cursor: pointer; user-select: none;
+  transition: background-color 0.12s;
+}
+.pk-option.is-active { background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line); }
+.pk-option[aria-selected='true'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pk-option[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+.pk-option-main { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-option-meta { font-size: 13px; font-weight: 400; color: var(--ink-soft); flex-shrink: 0; }
+.pk-option-version .pk-version-sigla { width: 52px; font-size: 1.05rem; }
+.pk-check { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent); }
+.pk-group { padding: 12px 14px 4px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.pk-empty { padding: 20px 14px; color: var(--ink-soft); text-align: center; }
+
+/* ---- Grade de capítulos ---- */
+.pk-title { padding: 6px 8px 4px; font: 500 1.15rem var(--font-display); flex-shrink: 0; }
+.pk-title span { font: 400 13px var(--font-body); color: var(--ink-soft); margin-left: 6px; }
+.pk-grid {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px;
+  padding: 4px; overflow-y: auto; overscroll-behavior: contain; outline: none;
+  scrollbar-width: thin; scrollbar-color: var(--surface-2) transparent;
+}
+.pk-grid:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 14px; }
+.pk-cell {
+  display: grid; place-items: center; height: 42px; border-radius: 12px;
+  background: var(--surface-2); font-size: 15px; font-weight: 500; cursor: pointer; user-select: none;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.12s, color 0.12s, transform 0.12s;
+}
+.pk-cell.is-active { box-shadow: inset 0 0 0 2px var(--ink-soft); }
+.pk-cell:active { transform: scale(0.94); }
+.pk-cell[aria-selected='true'] { background: var(--accent); color: var(--accent-ink); }
+.pk-trigger-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
