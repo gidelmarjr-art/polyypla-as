@@ -1,21 +1,39 @@
 import { create } from 'zustand';
 
-import NVI from "../data/NVI.json";
-import NAA from "../data/NAA.json";
-import ARA from "../data/ARA.json";
-import ARC from "../data/ARC.json";
-// 1. Importe as novas versões que você colocou na pasta data
-import AA from "../data/aa.json";
-import ACF from "../data/acf.json";
+/*
+ * Cada versão (≈4 MB) vira um arquivo separado no build e só é baixada
+ * quando uma coluna pede por ela. A landing não carrega nenhuma.
+ */
+const FILES = import.meta.glob(['../data/*.json', '!../data/books.json']);
+const PATH = {
+  nvi: '../data/NVI.json',
+  naa: '../data/NAA.json',
+  ara: '../data/ARA.json',
+  arc: '../data/ARC.json',
+  aa: '../data/aa.json',
+  acf: '../data/acf.json',
+  nvt: '../data/NVT.json',
+  ntlh: '../data/NTLH.json',
+  kja: '../data/KJA.json',
+};
 
-export const useBibleStore = create((set) => ({
-  ara: ARA,
-  nvi: NVI,
-  naa: NAA,
-  arc: ARC,
-  aa: AA,   // 2. Adicione a versão AA
-  acf: ACF, // 3. Adicione a versão ACF
-  loadBibles: () => {
-    console.log("Bíblias carregadas com sucesso!");
+export const useBibleStore = create((set, get) => ({
+  data: {}, // { nvi: [...livros] }
+  status: {}, // { nvi: 'loading' | 'ready' | 'error' }
+
+  load: async (id) => {
+    const { status } = get();
+    if (status[id] === 'loading' || status[id] === 'ready') return;
+    set((s) => ({ status: { ...s.status, [id]: 'loading' } }));
+    try {
+      const mod = await FILES[PATH[id]]();
+      set((s) => ({
+        data: { ...s.data, [id]: mod.default },
+        status: { ...s.status, [id]: 'ready' },
+      }));
+    } catch (err) {
+      console.error(`Falha ao carregar a versão ${id}`, err);
+      set((s) => ({ status: { ...s.status, [id]: 'error' } }));
+    }
   },
 }));

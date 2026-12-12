@@ -1,0 +1,128 @@
+[
+ {
+  "ref": "Gênesis 1:1",
+  "book": 0,
+  "chapter": 1,
+  "verse": 1,
+  "abbrev": "gn",
+  "texts": {
+   "ara": "No princípio, criou Deus os céus e a terra.",
+   "arc": "No princípio, criou Deus os céus e a terra.",
+   "nvi": "No princípio Deus criou os céus e a terra.",
+   "naa": "No princípio, Deus criou os céus e a terra.",
+   "aa": "No princípio criou Deus os céus e a terra.",
+   "acf": "No princípio criou Deus o céu e a terra.",
+   "nvt": "No princípio, Deus criou os céus e a terra.",
+   "ntlh": "No começo Deus criou os céus e a terra.",
+   "kja": "No princípio, Deus criou os céus e a terra."
+  }
+ },
+ {
+  "ref": "Salmos 23:1",
+  "book": 18,
+  "chapter": 23,
+  "verse": 1,
+  "abbrev": "sl",
+  "texts": {
+   "ara": "O SENHOR é o meu pastor; nada me faltará.",
+   "arc": "O SENHOR é o meu pastor; nada me faltará.",
+   "nvi": "O SENHOR é o meu pastor; de nada terei falta.",
+   "naa": "O SENHOR é o meu pastor; nada me faltará.",
+   "aa": "O Senhor é o meu pastor; nada me faltará.",
+   "acf": "O SENHOR é o meu pastor, nada me faltará.",
+   "nvt": "O SENHOR é meu pastor, e nada me faltará.",
+   "ntlh": "O SENHOR é o meu pastor: nada me faltará.",
+   "kja": "O Senhor é o meu pastor; nada me falta."
+  }
+ },
+ {
+  "ref": "Provérbios 3:5",
+  "book": 19,
+  "chapter": 3,
+  "verse": 5,
+  "abbrev": "pv",
+  "texts": {
+   "ara": "Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento.",
+   "arc": "Confia no SENHOR de todo o teu coração e não te estribes no teu próprio entendimento.",
+   "nvi": "Confie no SENHOR de todo o seu coração e não se apoie em seu próprio entendimento;",
+   "naa": "Confie no SENHOR de todo o seu coração e não se apoie no seu próprio entendimento.",
+   "aa": "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",
+   "acf": "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",
+   "nvt": "Confie no SENHOR de todo o coração; não dependa de seu próprio entendimento.",
+   "ntlh": "Confie no SENHOR de todo o coração e não se apoie na sua própria inteligência.",
+   "kja": "Confia no SENHOR de todo o teu coração e não te apóies no teu próprio entendimento."
+  }
+ },
+ {
+  "ref": "João 1:1",
+  "book": 42,
+  "chapter": 1,
+  "verse": 1,
+  "abbrev": "jo",
+  "texts": {
+   "ara": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
+   "arc": "No princípio, era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
+   "nvi": "No princípio era aquele que é a Palavra. Ele estava com Deus e era Deus.",
+   "naa": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
+   "aa": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
+   "acf": "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
+   "nvt": "No princípio, aquele que é a Palavra já existia. A Palavra estava com Deus, e a Palavra era Deus.",
+   "ntlh": "No começo aquele que é a Palavra já existia. Ele estava com Deus e era Deus.",
+   "kja": "No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus."
+  }
+ },
+ {
+  "ref": "João 3:16",
+  "book": 42,
+  "chapter": 3,
+  "verse": 16,
+  "abbrev": "jo",
+  "texts": {
+   "ara": "Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna.",
+   "arc": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+   "nvi": "“Porque Deus tanto amou o mundo que deu o seu Filho Unigênito , para que todo o que nele crer não pereça, mas tenha a vida eterna.",
+   "naa": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna.",
+   "aa": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+   "acf": "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+   "nvt": "“Porque Deus amou tanto o mundo que deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.",
+   "ntlh": "Porque Deus amou o mundo tanto, que deu o seu único Filho, para que todo aquele que nele crer não morra, mas tenha a vida eterna.",
+   "kja": "Porque Deus amou o mundo de tal maneira que deu o seu Filho Unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."
+  }
+ },
+ {
+  "ref": "Romanos 8:28",
+  "book": 44,
+  "chapter": 8,
+  "verse": 28,
+  "abbrev": "rm",
+  "texts": {
+   "ara": "Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+   "arc": "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.",
+   "nvi": "Sabemos que Deus age em todas as coisas para o bem daqueles que o amam, dos que foram chamados de acordo com o seu propósito.",
+   "naa": "Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+   "aa": "E sabemos que todas as coisas concorrem para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+   "acf": "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+   "nvt": "E sabemos que Deus faz todas as coisas cooperarem para o bem daqueles que o amam e que são chamados de acordo com seu propósito.",
+   "ntlh": "Pois sabemos que todas as coisas trabalham juntas para o bem daqueles que amam a Deus, daqueles a quem ele chamou de acordo com o seu plano.",
+   "kja": "Estamos certos de que Deus age em todas as coisas com o fim de beneficiar todos os que o amam, dos que foram chamados conforme seu plano."
+  }
+ },
+ {
+  "ref": "Hebreus 11:1",
+  "book": 57,
+  "chapter": 11,
+  "verse": 1,
+  "abbrev": "hb",
+  "texts": {
+   "ara": "Ora, a fé é a certeza de coisas que se esperam, a convicção de fatos que se não veem.",
+   "arc": "Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que se não veem.",
+   "nvi": "Ora, a fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.",
+   "naa": "Ora, a fé é a certeza de coisas que se esperam, a convicção de fatos que não se veem.",
+   "aa": "Ora, a fé é o firme fundamento das coisas que se esperam, e a prova das coisas que não se vêem.",
+   "acf": "Ora, a fé é o firme fundamento das coisas que se esperam, e a prova das coisas que se não vêem.",
+   "nvt": "A fé mostra a realidade daquilo que esperamos; ela nos dá convicção de coisas que não vemos.",
+   "ntlh": "A fé é a certeza de que vamos receber as coisas que esperamos e a prova de que existem coisas que não podemos ver.",
+   "kja": "Ora, a fé é a certeza de que haveremos de receber o que esperamos, e a prova daquilo que não podemos ver."
+  }
+ }
+]
