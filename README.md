@@ -13,6 +13,7 @@ punham vários textos em colunas na mesma página.
 ## O que o site tem
 
 ### Página inicial (`/`)
+
 - **Comparador:** o mesmo versículo em seis traduções, com as palavras que mudam de uma para
   outra marcadas em vermelho. Há cinco versículos para escolher (Gn 1:1, Sl 23:1, Pv 3:5,
   Jo 1:1, Jo 3:16) e abas para português, inglês e espanhol.
@@ -25,6 +26,7 @@ punham vários textos em colunas na mesma página.
   por movimento reduzido.
 
 ### Leitor (`/biblia`)
+
 - **Colunas:** de duas a seis colunas, cada uma com sua tradução, que pode ser trocada no topo da
   coluna.
 - **Rolagem sincronizada:** a coluna que você rola puxa as outras para o mesmo versículo. Dá para
@@ -47,17 +49,17 @@ punham vários textos em colunas na mesma página.
 
 ## Traduções (27)
 
-| Português | Inglês | Espanhol |
-|---|---|---|
-| NVI · Nova Versão Internacional | NIV · New International Version | NVI · Nueva Versión Internacional |
-| NVT · Nova Versão Transformadora | NLT · New Living Translation | NTV · Nueva Traducción Viviente |
-| NTLH · Nova Tradução na Linguagem de Hoje | GNT · Good News Translation | PDT · Palabra de Dios para Todos |
-| NAA · Nova Almeida Atualizada | ESV · English Standard Version | LBLA · La Biblia de las Américas |
-| ARA · Almeida Revista e Atualizada | NASB · New American Standard Bible (1995) | RVR1960 · Reina-Valera 1960 |
-| ARC · Almeida Revista e Corrigida | ASV · American Standard Version | RV1909 · Reina-Valera 1909 |
-| AA · Almeida Revisada | RSV · Revised Standard Version | BTX · La Biblia Textual |
-| ACF · Almeida Corrigida Fiel | KJV · King James Version | RVG · Reina Valera Gómez |
-| KJA · King James Atualizada | NKJV · New King James Version | NTBT · Nueva Traducción BibliaTodo |
+| Português                                 | Inglês                                    | Espanhol                           |
+| ----------------------------------------- | ----------------------------------------- | ---------------------------------- |
+| NVI · Nova Versão Internacional           | NIV · New International Version           | NVI · Nueva Versión Internacional  |
+| NVT · Nova Versão Transformadora          | NLT · New Living Translation              | NTV · Nueva Traducción Viviente    |
+| NTLH · Nova Tradução na Linguagem de Hoje | GNT · Good News Translation               | PDT · Palabra de Dios para Todos   |
+| NAA · Nova Almeida Atualizada             | ESV · English Standard Version            | LBLA · La Biblia de las Américas   |
+| ARA · Almeida Revista e Atualizada        | NASB · New American Standard Bible (1995) | RVR1960 · Reina-Valera 1960        |
+| ARC · Almeida Revista e Corrigida         | ASV · American Standard Version           | RV1909 · Reina-Valera 1909         |
+| AA · Almeida Revisada                     | RSV · Revised Standard Version            | BTX · La Biblia Textual            |
+| ACF · Almeida Corrigida Fiel              | KJV · King James Version                  | RVG · Reina Valera Gómez           |
+| KJA · King James Atualizada               | NKJV · New King James Version             | NTBT · Nueva Traducción BibliaTodo |
 
 Cada linha reúne traduções de estilo parecido, da mais livre à mais formal. A origem de cada
 arquivo e os ajustes feitos na conversão estão em
@@ -70,6 +72,7 @@ RV1909 são de domínio público. Por isso esta versão do site deve ficar com *
 haver autorização.
 
 Para uma versão pública existem dois caminhos:
+
 - **Traduções livres:** trocar as traduções por 17 traduções de domínio público ou com licença livre. Os
   arquivos e a configuração já estão prontos na pasta `_versoes-livres`, fora deste repositório.
 - **Licença:** obter licença das editoras, por exemplo via [API.Bible](https://api.bible) (ARA, NAA,
@@ -83,47 +86,3 @@ Para uma versão pública existem dois caminhos:
   (`public/_redirects`) mandam `/biblia` para o `index.html`.
 - **Textos bíblicos:** arquivos JSON carregados sob demanda, um por tradução, para que o site só
   baixe as versões abertas.
-
-## Como rodar
-
-Requer Node 22.18 ou mais recente.
-
-```bash
-cd bible-app
-npm install
-npm run dev        # http://localhost:5173
-```
-
-Para testar a versão de produção:
-
-```bash
-npm run build
-npm run preview    # http://localhost:4173
-```
-
-## Estrutura
-
-```
-bible-app/
-├── index.html              meta tags e fontes
-├── public/img/             imagens históricas da landing (créditos em image-credits/)
-└── src/
-    ├── App.jsx             escolhe entre a landing e o leitor pela rota
-    ├── landing/            página inicial e comparador de versículos
-    ├── reader/             leitor em colunas e modo "ler deitado"
-    ├── components/         seletores de livro, capítulo e versão; marca
-    ├── motion/             componentes e CSS das animações
-    ├── store/bibleStore.js carrega as traduções e guarda as colunas escolhidas
-    ├── lib/versions.js     lista das traduções, créditos e versões padrão
-    ├── lib/router.jsx      roteador
-    └── data/               os textos bíblicos (JSON), books.json e FONTES.md
-```
-
-Para adicionar uma tradução, coloque o JSON em `src/data/` no formato
-`[{ abbrev, name, chapters: [[versículo, ...], ...] }]` e acrescente a entrada em
-`src/lib/versions.js`.
-
-## Créditos das imagens
-
-As imagens da landing vêm do Wikimedia Commons e são de domínio público ou CC0. Os autores estão
-listados no rodapé do site e em `image-credits/credits.json`.
