@@ -115,18 +115,18 @@
   .rd-count > span { min-width: 28px; }
 }
 @media (max-width: 760px) {
-  .rd-bar-in { padding-block: 10px; gap: 10px; }
-  .rd-nav { order: 3; width: 100%; }
-  .rd-nav .pk-trigger-book { flex: 1; min-width: 0; }
-  .rd-switch { font-size: 0; gap: 0; }
-  .rd-columns {
+  :where(html:not(.is-land)) .rd-bar-in { padding-block: 10px; gap: 10px; }
+  :where(html:not(.is-land)) .rd-nav { order: 3; width: 100%; }
+  :where(html:not(.is-land)) .rd-nav .pk-trigger-book { flex: 1; min-width: 0; }
+  :where(html:not(.is-land)) .rd-switch { font-size: 0; gap: 0; }
+  :where(html:not(.is-land)) .rd-columns {
     grid-auto-columns: 86%;
     height: calc(100dvh - 230px);
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     scroll-padding-inline: var(--gutter);
   }
-  .rd-col-body { padding-inline: 18px; }
+  :where(html:not(.is-land)) .rd-col-body { padding-inline: 18px; }
 }
 
 .rd-credit { margin-top: 28px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
@@ -140,45 +140,60 @@
 .rd-land-btn.is-on { background: var(--accent); color: var(--accent-ink); }
 .rd-land-label { display: none; }
 
-@media (orientation: landscape) and (max-height: 500px) {
-  .rd-bar-in {
-    flex-wrap: nowrap; gap: 8px; padding-block: 6px;
-    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
-  }
-  .rd-bar .wordmark { font-size: 0; gap: 0; }
-  .rd-nav { order: 0; width: auto; flex: 1; min-width: 0; gap: 6px; }
-  .rd-nav .pk-trigger-book { flex: 1; min-width: 0; max-width: 220px; }
-  .rd-tools { gap: 6px; }
-  .rd-bar .pk-trigger, .rd-count { height: 36px; }
-  .rd-bar .icon-btn { width: 36px; height: 36px; }
-  .rd-count > span { min-width: 22px; }
-  .rd-count button { width: 30px; height: 30px; }
-  .rd-switch { font-size: 0; gap: 0; }
-
-  /* O livro e o capítulo já estão na barra: o título fica só para leitores de tela. */
-  .rd-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
-  .rd-pager { display: none; }
-
-  .rd-main { padding: 0 max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
-  .rd-columns {
-    --vis: min(var(--cols), 3);
-    gap: 10px;
-    grid-auto-columns: calc((100% - (var(--vis) - 1) * 10px) / var(--vis));
-    height: calc(100dvh - 54px);
-    min-height: 0;
-    margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0;
-  }
-  .rd-col { border-radius: 16px; }
-  .rd-col-head { padding: 6px 6px 2px; }
-  .pk-version-trigger { padding: 6px 8px; }
-  .rd-col-remove { width: 30px; height: 30px; }
-  .rd-col-body { padding: 2px 14px 40vh; }
-  .rd-verse { font-size: 0.98rem; line-height: 1.55; padding-block: 4px; }
+html.is-land {
+  --rd-h: 100dvh;
+  --safe-l: env(safe-area-inset-left);
+  --safe-r: env(safe-area-inset-right);
 }
+/* Aparelho em pé, site deitado: o <body> gira 90° e troca largura por altura.
+   Tudo que é position: fixed (menus) gira junto, porque o transform o torna a referência. */
+html.is-lying {
+  --rd-h: 100dvw;
+  --safe-l: env(safe-area-inset-top);
+  --safe-r: env(safe-area-inset-bottom);
+  overflow: hidden;
+}
+html.is-lying body {
+  position: fixed; top: 0; left: 0; overflow: hidden;
+  width: 100dvh; height: 100dvw;
+  transform-origin: 0 0; transform: translateX(100dvw) rotate(90deg);
+}
+:where(html.is-land) .rd { min-height: var(--rd-h); }
+:where(html.is-land) .rd-bar-in {
+  flex-wrap: nowrap; gap: 8px; padding-block: 6px;
+  padding-inline: max(16px, var(--safe-l)) max(16px, var(--safe-r));
+}
+:where(html.is-land) .rd-bar .wordmark { font-size: 0; gap: 0; }
+:where(html.is-land) .rd-nav { order: 0; width: auto; flex: 1; min-width: 0; gap: 6px; }
+:where(html.is-land) .rd-nav .pk-trigger-book { flex: 1; min-width: 0; max-width: 220px; }
+:where(html.is-land) .rd-tools { gap: 6px; }
+:where(html.is-land) :is(.rd-bar .pk-trigger, .rd-count) { height: 36px; }
+:where(html.is-land) .rd-bar .icon-btn { width: 36px; height: 36px; }
+:where(html.is-land) .rd-count > span { min-width: 22px; }
+:where(html.is-land) .rd-count button { width: 30px; height: 30px; }
+:where(html.is-land) .rd-switch { font-size: 0; gap: 0; }
+
+/* O livro e o capítulo já estão na barra: o título fica só para leitores de tela. */
+:where(html.is-land) .rd-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+:where(html.is-land) .rd-pager { display: none; }
+
+:where(html.is-land) .rd-main { padding: 0 max(16px, var(--safe-r)) 6px max(16px, var(--safe-l)); }
+:where(html.is-land) .rd-columns {
+  --vis: min(var(--cols), 3);
+  gap: 10px;
+  grid-auto-columns: calc((100% - (var(--vis) - 1) * 10px) / var(--vis));
+  height: calc(var(--rd-h) - 54px);
+  min-height: 0;
+  margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0;
+}
+:where(html.is-land) .rd-col { border-radius: 16px; }
+:where(html.is-land) .rd-col-head { padding: 6px 6px 2px; }
+:where(html.is-land) .pk-version-trigger { padding: 6px 8px; }
+:where(html.is-land) .rd-col-remove { width: 30px; height: 30px; }
+:where(html.is-land) .rd-col-body { padding: 2px 14px calc(var(--rd-h) * 0.4); }
+:where(html.is-land) .rd-verse { font-size: 0.98rem; line-height: 1.55; padding-block: 4px; }
 /* Celular estreito deitado (ex.: iPhone SE): duas colunas por vez. */
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 720px) {
-  .rd-columns { --vis: min(var(--cols), 2); }
-}
+:where(html.is-land-narrow) .rd-columns { --vis: min(var(--cols), 2); }
 
 /* ---------- Aviso para girar o celular ---------- */
 .rd-rotate {
@@ -191,7 +206,6 @@
   box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.5);
   animation: rd-rotate-in 0.45s var(--ease-out) backwards 0.6s;
 }
-.rd-rotate.is-asked { animation-delay: 0s; }
 @keyframes rd-rotate-in { from { opacity: 0; transform: translate(-50%, 16px); } }
 .rd-rotate p { font-size: 14px; line-height: 1.35; flex: 1; min-width: 0; }
 .rd-rotate .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; flex-shrink: 0; }

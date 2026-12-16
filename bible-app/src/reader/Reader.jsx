@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './Reader.css';
 import BOOKS from '../data/books.json';
 import { DEFAULT_COLUMNS, LANGUAGES, MAX_COLUMNS, VERSIONS, VERSION_BY_ID } from '../lib/versions';
@@ -156,6 +156,7 @@ export default function Reader({ theme, onToggleTheme }) {
   const active = useRef(0);
   const anchor = useRef({ idx: 0, frac: 0 }); // versículo no topo da coluna ativa
   const columnsRef = useRef(null);
+  const turning = useRef(false); // virando a tela: a rolagem causada pelo novo layout não move a âncora
   const land = useLandscape();
 
   // Guarda preferências e mantém a URL apontando para o capítulo atual.
@@ -197,7 +198,7 @@ export default function Reader({ theme, onToggleTheme }) {
 
   /* Sincronia por versículo: a coluna ativa manda; as outras param no mesmo versículo. */
   const handleScroll = (i) => () => {
-    if (active.current !== i) return;
+    if (turning.current || active.current !== i) return;
     const src = bodies.current[i];
     if (!src) return;
     const verses = src.querySelectorAll('[data-v]');
@@ -229,9 +230,10 @@ export default function Reader({ theme, onToggleTheme }) {
 
   /* Ao girar o celular (mudou a largura), as linhas quebram diferente: volta todas
      as colunas ao versículo que estava no topo e mantém a coluna ativa à vista. */
-  useEffect(() => {
+  useLayoutEffect(() => {
     let lastW = window.innerWidth;
     let raf = 0;
+    const nextFrame = (fn) => (raf = requestAnimationFrame(fn));
     const restore = () => {
       const { idx, frac } = anchor.current;
       bodies.current.forEach((el, j) => {
@@ -243,19 +245,31 @@ export default function Reader({ theme, onToggleTheme }) {
       const strip = columnsRef.current;
       if (col && strip) strip.scrollLeft = col.offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).scrollPaddingInlineStart || 0);
     };
+    const turn = () => {
+      turning.current = true;
+      cancelAnimationFrame(raf);
+      // dois quadros para o novo layout assentar, mais dois para a rolagem de restore() passar
+      nextFrame(() =>
+        nextFrame(() => {
+          restore();
+          nextFrame(() => nextFrame(() => (turning.current = false)));
+        })
+      );
+    };
     const onResize = () => {
       if (window.innerWidth === lastW) return; // barra do navegador sumindo não conta
       lastW = window.innerWidth;
-      cancelAnimationFrame(raf);
-      // dois quadros: espera o novo layout assentar
-      raf = requestAnimationFrame(() => (raf = requestAnimationFrame(restore)));
+      turn();
     };
     window.addEventListener('resize', onResize);
+    // Deitar por CSS não dispara resize: restaura também quando `rotated` muda.
+    turn();
     return () => {
       window.removeEventListener('resize', onResize);
       cancelAnimationFrame(raf);
+      turning.current = false;
     };
-  }, [sync]);
+  }, [sync, land.rotated]);
 
   const changeColumn = (i, id) => setColumns((cols) => cols.map((c, k) => (k === i ? id : c)));
   const removeColumn = (i) => setColumns((cols) => cols.filter((_, k) => k !== i));
@@ -272,7 +286,7 @@ export default function Reader({ theme, onToggleTheme }) {
   const isLast = book === BOOKS.length - 1 && chapter === bookData.chapters - 1;
 
   return (
-    <div className={`rd ${land.fullscreen ? 'is-full' : ''}`} style={{ '--cols': columns.length }}>
+    <div className="rd" style={{ '--cols': columns.length }}>
       <header className="rd-bar">
         <div className="rd-bar-in">
           <Wordmark />
