@@ -6,7 +6,7 @@
  *   - LandscapeButton: botão da barra.
  *   - RotateHint: aviso discreto para girar o celular.
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const PHONE_QUERY = '(pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 500px)';
 const PORTRAIT_QUERY = '(orientation: portrait)';
@@ -28,6 +28,17 @@ const root = () => document.documentElement;
 const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
 const canLock = () =>
   !!(root().requestFullscreen || root().webkitRequestFullscreen) && typeof window.screen?.orientation?.lock === 'function';
+
+const isLandscape = () => !window.matchMedia(PORTRAIT_QUERY).matches;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+/** Espera a promessa por até `ms`, sem lançar: { ok }, { error } ou { timeout }. */
+const settle = (promise, ms) =>
+  Promise.race([
+    Promise.resolve(promise).then(() => ({ ok: true }), (error) => ({ error })),
+    wait(ms).then(() => ({ timeout: true })),
+  ]);
+// async: um erro síncrono de lock() também vira promessa rejeitada.
+const lockLandscape = async () => window.screen.orientation.lock('landscape');
 
 export function useLandscape() {
   const isPhone = useMedia(PHONE_QUERY);
@@ -59,20 +70,36 @@ export function useLandscape() {
     if (fsElement()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch(() => {});
   }, []);
 
+  const busy = useRef(false);
   const enter = useCallback(async () => {
-    if (canLock()) {
-      try {
-        const el = root();
-        // Alguns navegadores (e webviews) nunca respondem: desiste depois de 2 s.
-        const timeout = () => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2000));
-        await Promise.race([(el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }), timeout()]);
-        await Promise.race([window.screen.orientation.lock('landscape'), timeout()]);
-        return;
-      } catch {
-        await exit(); // tela cheia sem trava não ajuda; volta e pede para girar
-      }
+    if (busy.current) return;
+    if (!canLock()) {
+      setAskRotate(true);
+      return;
     }
-    setAskRotate(true);
+    busy.current = true;
+    try {
+      const el = root();
+      const full = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' });
+      await settle(full, 2000);
+      if (!fsElement()) {
+        setAskRotate(true);
+        return;
+      }
+      // A promessa de lock() pode atrasar, abortar ou nunca responder mesmo com a tela já virada.
+      // Por isso quem decide é a posição real da tela, e só uma recusa do aparelho desfaz a tela cheia.
+      let result = await settle(lockLandscape(), 3000);
+      if (result.error?.name === 'AbortError' && fsElement() && !isLandscape()) {
+        result = await settle(lockLandscape(), 3000);
+      }
+      if (isLandscape() || !fsElement()) return;
+      if (result.error && result.error.name !== 'AbortError') await exit();
+      // A virada pode terminar logo depois da resposta: confere de novo antes de pedir para girar.
+      await wait(600);
+      if (!isLandscape()) setAskRotate(true);
+    } finally {
+      busy.current = false;
+    }
   }, [exit]);
 
   return { isPhone, isPortrait, fullscreen, askRotate, setAskRotate, enter, exit, lockable: canLock() };
