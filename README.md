@@ -40,8 +40,8 @@ punham vários textos em colunas na mesma página.
 - **Link direto:** a URL guarda o capítulo, como `/biblia?livro=jo&cap=3`, e o navegador lembra as
   colunas escolhidas.
 - **Celular:**
-  - Botão "Ler deitado", que entra em tela cheia e trava a tela na horizontal quando o aparelho
-    permite.
+  - Botão "Ler deitado": o próprio site gira o leitor, mesmo com a rotação automática do aparelho
+    desligada, e usa a tela cheia quando o navegador permite.
   - Layout próprio para o celular deitado, com até três colunas.
   - O versículo que estava aberto continua no lugar quando o celular gira.
 - **Tema:** claro ou escuro.

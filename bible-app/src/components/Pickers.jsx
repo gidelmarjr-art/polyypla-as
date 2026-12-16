@@ -29,6 +29,17 @@ const norm = (s) =>
     .trim();
 
 /* ---------------- Popover ---------------- */
+/** Na leitura deitada por CSS o <body> está girado 90° (ver reader/landscape.jsx). */
+const isLying = () => document.documentElement.classList.contains('is-lying');
+
+/** Retângulo do gatilho e tamanho da tela nas coordenadas do <body>, girado ou não. */
+function measure(el) {
+  const r = el.getBoundingClientRect();
+  const { innerWidth: w, innerHeight: h } = window;
+  if (!isLying()) return { a: r, vw: w, vh: h };
+  return { a: { left: r.top, right: r.bottom, top: w - r.right, bottom: w - r.left }, vw: h, vh: w };
+}
+
 function Popover({ open, anchorRef, onClose, width = 320, align = 'start', className = '', label, children }) {
   const panelRef = useRef(null);
   const [pos, setPos] = useState(null);
@@ -36,10 +47,8 @@ function Popover({ open, anchorRef, onClose, width = 320, align = 'start', class
   useLayoutEffect(() => {
     if (!open) return;
     const place = () => {
-      const a = anchorRef.current?.getBoundingClientRect();
-      if (!a) return;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      if (!anchorRef.current) return;
+      const { a, vw, vh } = measure(anchorRef.current);
       const w = Math.min(width, vw - 24);
       let left = align === 'end' ? a.right - w : a.left;
       left = Math.max(12, Math.min(left, vw - w - 12));
@@ -88,7 +97,9 @@ function Popover({ open, anchorRef, onClose, width = 320, align = 'start', class
   const mounted = !!(open && pos);
   useEffect(() => {
     if (!mounted) return;
-    panelRef.current?.querySelector('[data-autofocus]')?.focus({ preventScroll: true });
+    // Girado por CSS, o teclado do celular abriria de lado sobre a lista: só abre se tocar na busca.
+    const first = panelRef.current?.querySelector('[data-autofocus]');
+    if (!(isLying() && first?.matches('input'))) first?.focus({ preventScroll: true });
     // Mostra a opção atual no meio da lista (ex.: Salmos, capítulo 119).
     const sel = panelRef.current?.querySelector('[aria-selected="true"][data-i]');
     const box = sel?.closest('.pk-list, .pk-grid');
